@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>قسم التسجيل الديناميكي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgb(1,36,48);
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+form {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: rgb(3,31,9);
+    border-radius: 10px;
+}
+fieldset {
+    border: 2px solid #96b7b6;
+    border-radius: 10px;
+    padding: 20px;
+}
+legend {
+    font-size: 22px;
+    font-weight: bold;
+}
+label {
+    display: block;
+    margin-top: 10px;
+}
+input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #96b7b6;
+    background-color: rgb(1,36,48);
+    color: white;
+}
+input[type="radio"] {
+    margin-right: 5px;
+}
+input[type="submit"], input[type="reset"], button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(16,37,48);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+input[type="submit"]:hover, input[type="reset"]:hover, button:hover {
+    background-color: #00ffff;
+    color: black;
+}
+
+/* معاينة */
+#preview {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgb(16,37,48);
+    border-radius: 10px;
+}
+#preview img {
+    max-width: 150px;
+    max-height: 150px;
+    display: block;
+    margin: 10px auto;
+    border-radius: 50%;
+}
+#preview p {
+    margin: 5px 0;
+}
+
+/* التواصل */
+.contact-section {
+    text-align: center;
+    margin-top: 30px;
+}
+.contact-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.contact-icons a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: white;
+    background-color: #002652;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.contact-icons a:hover {
+    background-color: #00ffff;
+    color: black;
+}
+</style>
+</head>
+<body>
+
+<form id="registrationForm">
+<fieldset>
+<legend>للتسجيل في الجامعة</legend>
+
+<label for="std_name">أسم الطالب</label>
+<input type="text" id="std_name" placeholder="أكتب اسمك">
+
+<label for="std_age">العمر</label>
+<input type="text" maxlength="2" id="std_age" placeholder="أدخل العمر">
+
+<label>الجنس</label>
+<input type="radio" id="male" name="gender" value="ذكر" checked>
+<label for="male">ذكر</label>
+<input type="radio" id="female" name="gender" value="أنثى">
+<label for="female">أنثى</label>
+
+<label for="std_email">البريد الإلكتروني</label>
+<input type="email" id="std_email" placeholder="E-mail">
+
+<label for="std_phone">رقم الهاتف</label>
+<input type="tel" maxlength="9" id="std_phone" placeholder="أدخل رقم الهاتف">
+
+<label for="std_year">سنة تخرج الثانوية</label>
+<select id="std_year">
+<option>2020</option>
+<option>2021</option>
+<option>2022</option>
+<option>2023</option>
+<option>2024</option>
+<option>2025</option>
+</select>
+
+<label for="std_section">القسم</label>
+<select id="std_section">
+<option value="">اختر القسم</option>
+<option value="science">كلية العلوم والتكنولوجيا</option>
+<option value="management">العلوم الإدارية</option>
+<option value="medical">العلوم الطبية</option>
+</select>
+
+<label for="std_major">التخصص</label>
+<select id="std_major">
+<option value="">اختر التخصص</option>
+</select>
+
+<label for="std_imge">الصورة الشخصية</label>
+<input type="file" id="std_imge">
+
+<label>رسالة</label>
+<textarea id="std_message" rows="3" placeholder="...أكتب رسالتك هنا"></textarea>
+
+<button type="button" onclick="showPreview()">عرض البيانات</button>
+</fieldset>
+</form>
+
+<!-- معاينة -->
+<div id="preview">
+<h3>معاينة البيانات</h3>
+<img id="previewImage" src="" alt="صورة الطالب">
+<p><strong>الاسم:</strong> <span id="previewName"></span></p>
+<p><strong>العمر:</strong> <span id="previewAge"></span></p>
+<p><strong>الجنس:</strong> <span id="previewGender"></span></p>
+<p><strong>البريد الإلكتروني:</strong> <span id="previewEmail"></span></p>
+<p><strong>رقم الهاتف:</strong> <span id="previewPhone"></span></p>
+<p><strong>القسم:</strong> <span id="previewSection"></span></p>
+<p><strong>التخصص:</strong> <span id="previewMajor"></span></p>
+<p><strong>سنة التخرج:</strong> <span id="previewYear"></span></p>
+<p><strong>الرسالة:</strong> <span id="previewMessage"></span></p>
+<button onclick="sendWhatsApp()">إرسال عبر واتساب</button>
+</div>
+
+<div class="contact-section">
+<h3>للتواصل معنا</h3>
+<div class="contact-icons">
+<a href="tel:+967717854693">📞 اتصال</a>
+<a href="sms:+967717854693">💬 رسائل SMS</a>
+<a href="https://wa.me/967717854693">💬 واتساب</a>
+</div>
+</div>
+
+<script>
+const majors = {
+    science: ["تقنية المعلومات", "الأمن السيبراني", "الذكاء الاصطناعي", "الهندسة المعمارية"],
+    management: ["إدارة الأعمال", "المحاسبة", "الشريعة والقانون"],
+    medical: ["طب الأسنان", "الصيدلة", "المختبرات الطبية"]
+};
+
+const sectionSelect = document.getElementById("std_section");
+const majorSelect = document.getElementById("std_major");
+
+sectionSelect.addEventListener("change", function(){
+    const section = this.value;
+    majorSelect.innerHTML = '<option value="">اختر التخصص</option>';
+    if(majors[section]){
+        majors[section].forEach(function(major){
+            const option = document.createElement("option");
+            option.value = major;
+            option.text = major;
+            majorSelect.appendChild(option);
+        });
+    }
+});
+
+function showPreview() {
+    document.getElementById("preview").style.display = "block";
+    const photoInput = document.getElementById('std_imge');
+    document.getElementById('previewName').textContent = document.getElementById('std_name').value;
+    document.getElementById('previewAge').textContent = document.getElementById('std_age').value;
+    document.getElementById('previewGender').textContent = document.querySelector('input[name="gender"]:checked').value;
+    document.getElementById('previewEmail').textContent = document.getElementById('std_email').value;
+    document.getElementById('previewPhone').textContent = document.getElementById('std_phone').value;
+    document.getElementById('previewSection').textContent = sectionSelect.options[sectionSelect.selectedIndex].text;
+    document.getElementById('previewMajor').textContent = majorSelect.options[majorSelect.selectedIndex].text;
+    document.getElementById('previewYear').textContent = document.getElementById('std_year').value;
+    document.getElementById('previewMessage').textContent = document.getElementById('std_message').value;
+
+    if(photoInput.files && photoInput.files[0]){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            document.getElementById('previewImage').src = e.target.result;
+        }
+        reader.readAsDataURL(photoInput.files[0]);
+    } else {
+        document.getElementById('previewImage').src = "";
+    }
+}
+
+// إرسال البيانات عبر واتساب
+function sendWhatsApp() {
+    const name = encodeURIComponent(document.getElementById('std_name').value);
+    const age = encodeURIComponent(document.getElementById('std_age').value);
+    const gender = encodeURIComponent(document.querySelector('input[name="gender"]:checked').value);
+    const email = encodeURIComponent(document.getElementById('std_email').value);
+    const phone = encodeURIComponent(document.getElementById('std_phone').value);
+    const section = encodeURIComponent(sectionSelect.options[sectionSelect.selectedIndex].text);
+    const major = encodeURIComponent(majorSelect.options[majorSelect.selectedIndex].text);
+    const year = encodeURIComponent(document.getElementById('std_year').value);
+    const message = encodeURIComponent(document.getElementById('std_message').value);
+
+    let text = `بيانات الطالب:%0Aالاسم: ${name}%0Aالعمر: ${age}%0Aالجنس: ${gender}%0Aالبريد: ${email}%0Aالهاتف: ${phone}%0Aالقسم: ${section}%0Aالتخصص: ${major}%0Aسنة التخرج: ${year}%0Aالرسالة: ${message}`;
+
+    // واتساب رقمك
+    window.open(`https://wa.me/967717854693?text=${text}`, '_blank');
+}
+</script>
+
+</body>
+</html>

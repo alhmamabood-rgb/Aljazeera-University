@@ -1,0 +1,170 @@
+/* ======== التنسيقات العامة ======== */
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    background-color: rgb(1, 36, 48);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ======== الهيدر ======== */
+header {
+    background-color: rgb(16, 37, 48);
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 18px;
+    font-style: italic;
+}
+
+header img {
+    width: 500px;
+    max-width: 90%;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+/* ======== قائمة التنقل ======== */
+nav {
+    background-color: rgb(1, 10, 3);
+    padding: 10px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 5px 10px;
+    transition: background-color 0.3s;
+    border-radius: 5px;
+}
+
+nav ul li a:hover {
+    background-color: rgb(16, 37, 48);
+}
+
+/* ======== العناوين ======== */
+h2, h3, h4 {
+    text-align: center;
+    color: #F0F0F0;
+    margin-top: 20px;
+}
+
+h2 { margin-top: 40px; font-size: 28px; }
+h3 { font-size: 24px; margin-top: 15px; }
+h4 { font-size: 20px; margin-top: 10px; }
+
+/* ======== الصور ======== */
+section img {
+    display: block;
+    margin: 10px auto;
+    max-width: 90%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #000;
+}
+
+/* ======== المقالات ======== */
+article {
+    background-color: rgb(3, 31, 9);
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 900px;
+}
+
+article ul {
+    list-style-type: square;
+    padding-left: 20px;
+    color: #d3f1f1;
+}
+
+article a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #00ffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+article a:hover {
+    text-decoration: underline;
+}
+
+/* ======== قسم التخصصات الرئيسية (الرئيسية) ======== */
+section > div {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+section > div a {
+    text-align: center;
+    text-decoration: none;
+    color: white;
+}
+
+section > div a img {
+    width: 200px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #000;
+}
+
+/* ======== الفوتر ======== */
+footer {
+    background-color: rgb(61, 62, 62);
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 14px;
+    color: white;
+}
+
+footer .contact-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+footer .contact-icons a {
+    background: #002652;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer .contact-icons a img {
+    width: 30px;
+    height: 30px;
+    border-radius:23px;
+}
